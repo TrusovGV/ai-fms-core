@@ -1,10 +1,10 @@
 {
   "request_id": "trace_proto_001",
-  "timestamp": "2026-12-21T20:08:47.102129+00:00",
+  "timestamp": "2026-12-21T21:34:25.881303+00:00",
   "predictor": "ollama_qwen2_5_3b_v0.1",
   "predictor_version": "0.1.0",
   "eval_hash": "f55f6ee52072",
-  "git_commit": "unknown",
+  "git_commit": "b755a26f9d276e185046e2adafcd162097a8066f",
   "example": {
     "id": "proto_001",
     "category": "normal",
@@ -43,7 +43,7 @@
       "confidence": 0.95,
       "prompt_tokens": 998,
       "completion_tokens": 134,
-      "latency_sec": 27.89755679100017
+      "latency_sec": 26.97444124699905
     },
     "matched_fields": 9,
     "total_fields": 9,

@@ -1,10 +1,10 @@
 {
   "predictor": "ollama_qwen2_5_3b_v0.1",
   "predictor_version": "0.1.0",
-  "eval_path": "/mnt/g/Герман/Докторская ДПН/Репозиторий/ai-fms-core/eval/protocol_extraction/v1_1.jsonl",
+  "eval_path": "eval/protocol_extraction/v1_1.jsonl",
   "eval_hash": "f55f6ee52072",
-  "git_commit": "unknown",
-  "timestamp": "2026-12-21T20:08:47.102129+00:00",
+  "git_commit": "b755a26f9d276e185046e2adafcd162097a8066f",
+  "timestamp": "2026-12-21T21:34:25.881303+00:00",
   "metrics": {
     "field_accuracy": 0.9924812030075187,
     "exact_match_rate": 0.9411764705882353,
@@ -15,7 +15,7 @@
     "n_invalid": 2,
     "total_matched_fields": 132,
     "total_fields": 133,
-    "latency_sec_avg": 3.396165785000181,
+    "latency_sec_avg": 3.263834700705689,
     "prompt_tokens_total": 15666,
     "completion_tokens_total": 1959,
     "input_chars_total": 2269

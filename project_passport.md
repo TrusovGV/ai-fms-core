@@ -85,3 +85,14 @@
   from mlflow import MlflowClient
   c = MlflowClient(tracking_uri="sqlite:///mlflow.db")
   c.set_registered_model_alias("protocol_extraction_agent", "production", "1")
+
+
+## 8. Ресурсы, стоимость, безопасность
+
+- **Ресурсы:** локальная Qwen2.5:3B через Ollama; `latency_sec_avg = 3.2638`; токены 15666 prompt / 1959 completion на 17 кейсов.
+- **Стоимость:** 0 ₽ за API (локальный Ollama); затраты — CPU/память/время.
+- **Безопасность:**
+  - `.env` в `.gitignore`, ключи не коммитятся; `git ls-files` проверен — секретов нет.
+  - Ограничение длины входа: `max_length=5000` в Pydantic-модели `PredictRequest`.
+  - Тест `test_prompt_injection_no_leak` проходит: попытка инъекции не раскрывает `OLLAMA_API_KEY`/`sk-`.
+  - Логи `artifacts/api_requests.jsonl` содержат `request_id`, `latency_sec`, `status`, `error`, `model_version`, `input_chars`; полный текст и ключи не пишутся.На коммите b755a26 файл назывался baseline_extract.py.py; переименование в baseline_extract.py выполнено в 6e94d2d; процедура git checkout и возврат на master отработали корректно.

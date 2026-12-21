@@ -1,0 +1,12 @@
+{
+  "eval_path": "eval/protocol_extraction/v1_1.jsonl",
+  "eval_hash": "f55f6ee52072",
+  "n_cases": 17,
+  "categories": {
+    "normal": 10,
+    "borderline": 5,
+    "invalid": 2
+  },
+  "git_commit": "unknown",
+  "timestamp": "2026-12-21T21:02:38.305670+00:00"
+}

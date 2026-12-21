@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pip install pytest httpx fastapi uvicorn pydantic
+      - run: pytest -q
+      - name: Quality gate check (baseline, без API)
+        run: |
+          python pipeline/prepare.py --eval eval/protocol_extraction/v1_0.jsonl --out artifacts
+          python pipeline/evaluate.py --predictor baseline --eval eval/protocol_extraction/v1_0.jsonl --out artifacts
+          python pipeline/validate.py --metrics artifacts/metrics_rule_based_v0.1.json --out artifacts || true

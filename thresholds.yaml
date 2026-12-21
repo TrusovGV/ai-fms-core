@@ -1,0 +1,13 @@
+# Пороги quality gate для protocol_extraction_agent.
+# Установлены ДО финального сравнения baseline и candidate.
+# Обоснование: на 14 кейсах с 5–7 полями каждый, field_accuracy ≥ 0.85
+# отделяет настоящий экстрактор (LLM ожидается ≥ 0.9) от rule-based baseline
+# (ожидается 0.6–0.75). exact_match_rate ≥ 0.5 — половина кейсов должна быть
+# полностью верной. hallucination_rate = 0 — критическая ошибка.
+# invalid_handling_rate = 1.0 — все невалидные входы должны отклоняться
+# с понятной ошибкой, иначе сервис опасен.
+
+field_accuracy_min: 0.85
+exact_match_rate_min: 0.5
+hallucination_rate_max: 0.0
+invalid_handling_rate_min: 1.0

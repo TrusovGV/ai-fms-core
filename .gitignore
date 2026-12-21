@@ -1,0 +1,12 @@
+.venv/
+.venv-airflow/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+mlruns/
+mlflow.db
+artifacts/*.jsonl
+*.log.venv*/
+mlartifacts/

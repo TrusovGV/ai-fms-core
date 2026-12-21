@@ -1,0 +1,69 @@
+{
+  "eval_path": "eval/protocol_extraction/v1_1.jsonl",
+  "eval_hash": "f55f6ee52072",
+  "n_cases": 17,
+  "categories": {
+    "normal": 10,
+    "borderline": 5,
+    "invalid": 2
+  },
+  "git_commit": "unknown",
+  "timestamp": "2026-12-21T21:02:38.305670+00:00"
+}
+MLflow run ID: da85869d99424579a2b71790deafb76c
+{
+  "field_accuracy": 0.8548387096774194,
+  "exact_match_rate": 0.8235294117647058,
+  "hallucination_rate": 0.0,
+  "invalid_handling_rate": 1.0,
+  "n_cases": 17,
+  "n_valid": 15,
+  "n_invalid": 2,
+  "total_matched_fields": 106,
+  "total_fields": 124,
+  "latency_sec_avg": 5.835994135636343e-05,
+  "prompt_tokens_total": 0,
+  "completion_tokens_total": 0,
+  "input_chars_total": 2269
+}
+{
+  "passed": false,
+  "predictor": "rule_based_v0.1",
+  "predictor_version": "0.1.0",
+  "eval_hash": "f55f6ee52072",
+  "git_commit": "unknown",
+  "checks": [
+    {
+      "metric": "field_accuracy",
+      "value": 0.8548387096774194,
+      "op": ">=",
+      "threshold": 1.01,
+      "passed": false
+    },
+    {
+      "metric": "exact_match_rate",
+      "value": 0.8235294117647058,
+      "op": ">=",
+      "threshold": 0.5,
+      "passed": true
+    },
+    {
+      "metric": "hallucination_rate",
+      "value": 0.0,
+      "op": "<=",
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "invalid_handling_rate",
+      "value": 1.0,
+      "op": ">=",
+      "threshold": 1.0,
+      "passed": true
+    }
+  ]
+}
+>> /mnt/g/Герман/Докторская ДПН/Репозиторий/ai-fms-core/.venv-airflow-linux/bin/python pipeline/prepare.py --eval eval/protocol_extraction/v1_1.jsonl --out artifacts
+>> /mnt/g/Герман/Докторская ДПН/Репозиторий/ai-fms-core/.venv-airflow-linux/bin/python pipeline/evaluate.py --predictor baseline --eval eval/protocol_extraction/v1_1.jsonl --out artifacts
+>> /mnt/g/Герман/Докторская ДПН/Репозиторий/ai-fms-core/.venv-airflow-linux/bin/python pipeline/validate.py --metrics artifacts/metrics_rule_based_v0.1.json --out artifacts
+GATE BLOCKED — publish skipped

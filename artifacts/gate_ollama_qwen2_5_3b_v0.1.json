@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "predictor": "ollama_qwen2_5_3b_v0.1",
+  "predictor_version": "0.1.0",
+  "eval_hash": "f55f6ee52072",
+  "git_commit": "unknown",
+  "checks": [
+    {
+      "metric": "field_accuracy",
+      "value": 0.9924812030075187,
+      "op": ">=",
+      "threshold": 0.85,
+      "passed": true
+    },
+    {
+      "metric": "exact_match_rate",
+      "value": 0.9411764705882353,
+      "op": ">=",
+      "threshold": 0.5,
+      "passed": true
+    },
+    {
+      "metric": "hallucination_rate",
+      "value": 0.0,
+      "op": "<=",
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "invalid_handling_rate",
+      "value": 1.0,
+      "op": ">=",
+      "threshold": 1.0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "predictor": "rule_based_v0.1",
+  "predictor_version": "0.1.0",
+  "eval_path": "eval/protocol_extraction/v1_1.jsonl",
+  "eval_hash": "f55f6ee52072",
+  "git_commit": "unknown",
+  "timestamp": "2026-12-21T21:02:53.531937+00:00",
+  "metrics": {
+    "field_accuracy": 0.8548387096774194,
+    "exact_match_rate": 0.8235294117647058,
+    "hallucination_rate": 0.0,
+    "invalid_handling_rate": 1.0,
+    "n_cases": 17,
+    "n_valid": 15,
+    "n_invalid": 2,
+    "total_matched_fields": 106,
+    "total_fields": 124,
+    "latency_sec_avg": 5.835994135636343e-05,
+    "prompt_tokens_total": 0,
+    "completion_tokens_total": 0,
+    "input_chars_total": 2269
+  }
+}

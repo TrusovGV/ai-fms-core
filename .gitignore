@@ -10,3 +10,6 @@ mlflow.db
 artifacts/*.jsonl
 *.log.venv*/
 mlartifacts/
+
+body.json
+payload.json

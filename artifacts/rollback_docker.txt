@@ -1,0 +1,12 @@
+ai-fms-api
+ai-fms-api
+2ef11c096cbef9bcc0efae7c563a8d744234973d7cfbb45ac2d69f7550df48c3
+
+
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+2ef11c096cbe   ai-fms-protocol:stable   "uvicorn app.main:ap…"   47 seconds ago   Up 46 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   ai-fms-api
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"status":"ok","timestamp":"2026-12-21T22:22:59.260267+00:00"}

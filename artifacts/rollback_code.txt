@@ -1,0 +1,34 @@
+Note: switching to 'b755a26'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at b755a26 AI-FMS protocol extraction lifecycle MVP
+M	project_passport.md
+__init__.py
+__pycache__
+baseline_extract.py.py
+evaluate.py
+predictors.py
+prepare.py
+publish.py
+run_pipeline.py
+validate.py
+Previous HEAD position was b755a26 AI-FMS protocol extraction lifecycle MVP
+Switched to branch 'master'
+M	project_passport.md
+6e94d2d Docs: passport, data card, model card; cleanup filenames and payloads
+7ec1a76 Артефакты финального LLM-прогона с git_commit
+b755a26 AI-FMS protocol extraction lifecycle MVP

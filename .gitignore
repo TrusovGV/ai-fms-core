@@ -7,9 +7,12 @@ __pycache__/
 !.env.example
 mlruns/
 mlflow.db
-artifacts/*.jsonl
 *.log.venv*/
 mlartifacts/
 
 body.json
 payload.json
+artifacts/*.jsonl
+!artifacts/api_requests.jsonl
+!artifacts/details_*.jsonl
+!artifacts/predictions_*.jsonl

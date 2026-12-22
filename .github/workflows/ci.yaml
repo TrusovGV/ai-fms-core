@@ -18,6 +18,6 @@ jobs:
       - run: pytest -q
       - name: Quality gate check (baseline, без API)
         run: |
-          python pipeline/prepare.py --eval eval/protocol_extraction/v1_0.jsonl --out artifacts
-          python pipeline/evaluate.py --predictor baseline --eval eval/protocol_extraction/v1_0.jsonl --out artifacts
+          python pipeline/prepare.py --eval eval/protocol_extraction/v1_1.jsonl --out artifacts
+          python pipeline/evaluate.py --predictor baseline --eval eval/protocol_extraction/v1_1.jsonl --out artifacts
           python pipeline/validate.py --metrics artifacts/metrics_rule_based_v0.1.json --out artifacts || true

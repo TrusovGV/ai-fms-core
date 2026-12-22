@@ -153,7 +153,7 @@ airflow standalone
 | ![Airflow blocked](artifacts/screenshots/03_airflow_blocked.png) | Заблокированный запуск: задача `validate` упала на завышенном пороге |
 | ![FastAPI predict](artifacts/screenshots/04_FastAPI_predict_1.png) | Ответ `/predict` |
 | ![pytest](artifacts/screenshots/06_pytest.png) | Прогон тестов |
-| ![CI](artifacts/screenshots/07_CI.png) | CI-пайплайн |
+| ![CI](artifacts/screenshots/07_CI_github.png) | CI-пайплайн |
 
 ## Структура репозитория
 
@@ -184,6 +184,30 @@ Dockerfile, .env.example, thresholds.yaml, .github/workflows/ci.yaml
 - Локальная Qwen2.5 3B: латентность ~3.26 с/кейс; возможны ошибки на нестандартных форматах (пример — `proto_h_003`).
 - LLM-путь требует запущенного Ollama; без него сервис/тесты работают через `MODEL_BACKEND=rule_based`.
 - Docker-доступ к Ollama в WSL зависит от IP (`hostname -I`), который меняется после перезапуска.
+
+## Типичные сбои и решения
+
+Список составлен по реальным сбоям, встреченным при разработке (среда — WSL2 Ubuntu, Docker Desktop для Windows).
+
+| Симптом | Причина | Решение |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'openai'` (или другой пакет) | пакет не установлен в активном окружении | `source .venv-airflow-linux/bin/activate` и `pip install -r requirements.txt` |
+| `ModuleNotFoundError` у `pipeline.evaluate` при запуске | скрипт запущен вне venv или не из корня проекта | активировать venv, запускать из корня: `python pipeline/run_pipeline.py ...` |
+| `pytest: command not found` (в PowerShell) | pytest установлен в venv WSL, а команда выполняется в Windows | выполнять в WSL: `source .venv-airflow-linux/bin/activate && MODEL_BACKEND=rule_based python -m pytest -v` |
+| LLM-прогон отвечает мгновенно, а `/version` показывает `rule_based_v0.1` | `LLMPredictor` не инициализировался (нет доступа к Ollama / устаревший образ) и сработал fallback | проверить `curl -s http://localhost:11434/api/tags`; для Docker — пересобрать образ после правок; `MODEL_BACKEND=llm` |
+| `Error: connect ECONNREFUSED 127.0.0.1:11434` | Ollama не запущена или слушает только loopback | `sudo systemctl restart ollama` (в проекте настроен `OLLAMA_HOST=0.0.0.0:11434`); запасной вариант — `ollama serve` в отдельном терминале; проверить `ss -ltnp \| grep 11434` |
+| Docker: `/predict` → 502 `llm_error: Connection error`, внутри контейнера `urllib` → `Network is unreachable` на `host.docker.internal` | `host.docker.internal` в WSL резолвится в IPv6 и недоступен | передать IP WSL: `OLLAMA_BASE_URL=http://$(hostname -I \| awk '{print $1}'):11434/v1` (IP меняется после перезапуска WSL — пересчитать) |
+| `host.docker.internal` не резолвится | нет `--add-host` | не использовать; рабочий способ — IP из `hostname -I` |
+| Docker `/version` показывает `rule_based_v0.1` при `MODEL_BACKEND=llm` | образ собран до переключения `predictors.py` на Ollama | пересобрать: `docker build -t ai-fms-protocol:v0.1 .` и перезапустить контейнер |
+| `Address already in use` на порту 8000 | порт занят процессом или старым контейнером | в WSL: `sudo ss -ltnp \| grep :8000`, `kill <pid>`; для Docker: `docker ps`, `docker stop ai-fms-api` |
+| FastAPI/MLflow/Airflow не открываются из браузера Windows | сервис слушает `127.0.0.1` или не запущен | запускать с `--host 0.0.0.0`; WSL2 пробрасывает `localhost` в Windows: `http://localhost:8000`, `:5000`, `:8080` |
+| `PermissionError: [Errno 13] Permission denied: '/G:'` при `mlflow.log_artifact` из WSL | `mlflow.db` ранее создан в Windows, в `artifact_location` остался путь `G:` | запускать MLflow-операции только в WSL; удалить `mlflow.db` и `mlruns/`, пересоздать эксперимент из WSL |
+| Задача `prepare` в Airflow падает | в DAG указан несуществующий python (например, `.venv-linux/bin/python`) | в `dags/protocol_extraction_dag.py` указать реальный путь: `.venv-airflow-linux/bin/python` |
+| Airflow не видит DAG | не задан `AIRFLOW__CORE__DAGS_FOLDER` или неверный путь с пробелами | экспортировать `AIRFLOW__CORE__DAGS_FOLDER="/mnt/g/.../ai-fms-core/dags"` и `AIRFLOW__CORE__LOAD_EXAMPLES=False`; перезапустить `airflow standalone`; проверить `airflow dags list` |
+| `airflow standalone` в Windows-venv → `ModuleNotFoundError: No module named 'fcntl'` | Airflow не поддерживает нативный Windows | запускать только в WSL2 Ubuntu или Docker |
+| DAG и MLflow UI одновременно дают `database is locked` (SQLite) | один файл `mlflow.db` | на время прогона DAG закрыть MLflow UI, затем открыть снова |
+| `ollama pull` обрывается с `mismatch digest` | повреждён частично скачанный слой | `ollama rm qwen2.5:3b && ollama pull qwen2.5:3b` |
+| CI в GitHub Actions падает на тестах | не задан `MODEL_BACKEND=rule_based` или нет `pytest.ini` | в workflow: `MODEL_BACKEND=rule_based MODEL_VERSION=test python -m pytest -q`; `pytest.ini` с `pythonpath = .` |
 
 ## Безопасность
 

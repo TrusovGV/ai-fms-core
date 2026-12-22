@@ -13,7 +13,7 @@
 
 ## 2. Репозиторий, версии, происхождение
 
-- **Репозиторий:** https://github.com/<username>/ai-fms-core (заполнить после push)
+- **Репозиторий:** [https://github.com/TrusovGV/ai-fms-core]
 - **Commit (код и eval):** `b755a26f9d276e185046e2adafcd162097a8066f`
 - **Commit артефактов финального прогона:** `7ec1a76`
 - **Python:** 3.14.4 (`.venv-airflow-linux` в WSL2 Ubuntu)
